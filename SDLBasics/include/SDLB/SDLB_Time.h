@@ -29,6 +29,11 @@ public:
 	/// </summary>
     static double GetTrueElapsedTime();
 
+	/// <summary>
+	/// The time at the start of the current frame
+	/// </summary>
+	static double GetCurrentFrameStartTime();
+
     /// <summary>
     /// Amount of time that has passed since the epoch (1 Jan 1970) in seconds
     /// </summary>
@@ -39,11 +44,18 @@ public:
 	/// </summary>
     static std::string GetDateTimeString();
 
+	/// <summary>
+	/// Sets the target frame rate for the program
+	/// Setting this value to 0 will disable frame rate limiting
+	/// </summary>
+	static void SetFrameRate(double target_frame_rate);
+
 private:
     static double delta_time;
     static double elapsed_time;
-    static double true_elapsed_time;
-    static double previous_frame_time;
+	static double current_frame_start_time;
+    static double previous_frame_start_time;
     static double start_time;
+	static double target_frame_rate;
     static unsigned long long frame_count;
 };
