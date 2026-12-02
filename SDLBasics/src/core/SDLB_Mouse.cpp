@@ -21,7 +21,7 @@ bool Mouse::Init()
 bool Mouse::Update()
 {
     float current_x, current_y;
-    unsigned int mouse_state = SDL_GetMouseState(&current_x, &current_y);
+    const unsigned int mouse_state = SDL_GetMouseState(&current_x, &current_y);
 
     delta_x = current_x - x;
     delta_y = current_y - y;
@@ -31,7 +31,7 @@ bool Mouse::Update()
 
     for (int i = 0; i < 5; ++i)
     {
-        bool is_pressed = (mouse_state & SDL_BUTTON_MASK(i + 1)) != 0;
+        const bool is_pressed = (mouse_state & SDL_BUTTON_MASK(i + 1)) != 0;
         buttons_down[i] = is_pressed && !buttons[i];
         buttons_up[i] = !is_pressed && buttons[i];
         buttons[i] = is_pressed;

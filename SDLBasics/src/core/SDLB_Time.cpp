@@ -31,14 +31,16 @@ bool Time::Init()
 
 bool Time::Update()
 {
-// Pre update - stuff to be done "before the end of the previous frame"
+    // Pre update - stuff to be done "before the end of the previous frame"
     if (target_frame_rate != 0.0)
     {
-        const auto wake_time = std::chrono::system_clock::time_point(std::chrono::duration_cast<std::chrono::system_clock::duration>(std::chrono::duration<double>(current_frame_start_time)));
+        const auto wake_time = std::chrono::system_clock::time_point(
+            std::chrono::duration_cast<std::chrono::system_clock::duration>(
+                std::chrono::duration<double>(current_frame_start_time)));
         std::this_thread::sleep_until(wake_time);
     }
 
-// Post update - stuff to be done "after the end of the previous frame" otherwise: "the current frame"
+    // Post update - stuff to be done "after the end of the previous frame" otherwise: "the current frame"
     const double current_time = GetCurrentTime();
     current_frame_start_time = current_time;
 

@@ -19,7 +19,7 @@ bool Keys::Update()
     const bool* current_key_states = SDL_GetKeyboardState(NULL);
     for (int i = 0; i < SDL_SCANCODE_COUNT; ++i)
     {
-        bool is_pressed = current_key_states[i] != 0;
+        const bool is_pressed = current_key_states[i] != 0;
         keys_down[i] = is_pressed && !keys[i];
         keys_up[i] = !is_pressed && keys[i];
         keys[i] = is_pressed;

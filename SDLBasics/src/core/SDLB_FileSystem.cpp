@@ -22,7 +22,7 @@ bool FileSystem::Init()
 
 #ifdef _WIN32
     char buffer[MAX_PATH];
-    DWORD length = GetModuleFileNameA(nullptr, buffer, MAX_PATH);
+    const DWORD length = GetModuleFileNameA(nullptr, buffer, MAX_PATH);
 
     if (length != -1)
     {
@@ -43,11 +43,11 @@ bool FileSystem::Init()
     {
         buffer[length] = '\0';
         executable_path = std::filesystem::path(buffer).string();
-        executable_directory = std::filesystem::path(buffer).parent_path().string()
+        executable_directory = std::filesystem::path(buffer).parent_path().string();
     }
     else
     {
-        Log::LogError("File system failed to initialize")
+        Log::LogError("File system failed to initialize");
         return false;
     }
 
@@ -71,14 +71,14 @@ bool FileSystem::Init()
     return true;
 }
 
-std::fstream FileSystem::Create(const std::string& path, FileMode mode)
+std::fstream FileSystem::Create(const std::string& path, const FileMode mode)
 {
     std::ofstream file = std::ofstream(path);
 
     return Open(path, mode);
 }
 
-std::fstream FileSystem::Open(const std::string& path, FileMode mode)
+std::fstream FileSystem::Open(const std::string& path, const FileMode mode)
 {
     if (!std::filesystem::exists(path))
     {

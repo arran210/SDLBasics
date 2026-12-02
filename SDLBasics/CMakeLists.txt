@@ -15,7 +15,7 @@ set(SDLBASICS_SOURCES
         src/components/SDLB_Window.cpp
 )
 
-if(SDLBASICS_BUILD_SHARED)
+if (SDLBASICS_BUILD_SHARED)
     add_library(SDLB_shared SHARED ${SDLBASICS_SOURCES})
 
     target_link_libraries(
@@ -29,9 +29,9 @@ if(SDLBASICS_BUILD_SHARED)
             PREFIX ""
     )
 
-endif()
+endif ()
 
-if(SDLBASICS_BUILD_STATIC)
+if (SDLBASICS_BUILD_STATIC)
 
     add_library(SDLB_static STATIC ${SDLBASICS_SOURCES})
 
@@ -47,4 +47,4 @@ if(SDLBASICS_BUILD_STATIC)
             ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>"
     )
 
-endif()
+endif ()
