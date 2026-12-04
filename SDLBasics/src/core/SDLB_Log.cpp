@@ -1,6 +1,7 @@
 #include <sstream>
 #include <fstream>
 #include <iostream>
+#include <cstdlib>
 
 #include "SDLB/SDLB_Log.h"
 #include "SDLB/SDLB_Time.h"
@@ -9,8 +10,6 @@ std::stringstream Log::message_builder;
 
 bool Log::Init()
 {
-    std::atexit((void(*)())SaveLogToFile);
-
     std::ofstream log_file("SDLBasics_Log.txt", std::ios::out | std::ios::trunc);
     if (!log_file.is_open())
     {
@@ -18,6 +17,12 @@ bool Log::Init()
         return false;
     }
     log_file.close();
+
+    if (std::atexit(SaveLogAtExit) != 0)
+    {
+        std::cerr << "Failed to register log save callback." << std::endl;
+        return false;
+    }
 
     return true;
 }
@@ -76,4 +81,12 @@ bool Log::SaveLogToFile()
     // Clear the message builder after saving
     message_builder.str("");
     return true;
+}
+
+void Log::SaveLogAtExit()
+{
+    if (!SaveLogToFile())
+    {
+        std::cerr << "Failed to save log file at program exit." << std::endl;
+    }
 }

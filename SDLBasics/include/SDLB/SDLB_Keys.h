@@ -14,22 +14,23 @@ public:
     static bool Update();
 
     /// <summary>
-    /// Checks if the inputted key is currently down
+    /// Checks if the inputted SDL scancode is currently down (valid range: 0-511)
     /// </summary>
     static bool GetKey(unsigned short key);
 
     /// <summary>
-    /// Checks if the inputted key has been pressed this frame
+    /// Checks if the inputted SDL scancode has been pressed this frame (valid range: 0-511)
     /// </summary>
     static bool GetKeyDown(unsigned short key);
 
     /// <summary>
-    /// Checks if the inputted key has been released this frame
+    /// Checks if the inputted SDL scancode has been released this frame (valid range: 0-511)
     /// </summary>
     static bool GetKeyUp(unsigned short key);
 
 private:
-    static bool keys[512];
-    static bool keys_down[512];
-    static bool keys_up[512];
+    static constexpr unsigned short KEY_COUNT = 512;
+    static bool keys[KEY_COUNT];
+    static bool keys_down[KEY_COUNT];
+    static bool keys_up[KEY_COUNT];
 };

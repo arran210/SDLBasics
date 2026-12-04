@@ -20,11 +20,13 @@ public:
     /// <summary>
     /// Returns a handle to the opened file
     /// Does not create the file if it doesn't exist
+    /// Returns an invalid stream if the file cannot be opened
     /// </summary>
     static std::fstream Open(const std::string& path, FileMode mode);
 
     /// <summary>
-    /// Returns a handle to the created file in the specified open mode
+    /// Creates the file if it does not exist, then opens it in the specified mode
+    /// Returns an invalid stream if creation or opening fails
     /// </summary>
     static std::fstream Create(const std::string& path, FileMode mode);
 

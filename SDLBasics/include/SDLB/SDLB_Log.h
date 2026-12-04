@@ -1,5 +1,6 @@
 #pragma once
 
+#include <sstream>
 #include <string>
 
 class Log
@@ -39,7 +40,9 @@ private:
     static void PrefixMessage();
 
     /// <summary>
-	/// Saves every log currently made since the last save and clears the message_builder variable
-	/// </summary>
+    /// Saves every log currently made since the last save and clears the message_builder variable
+    /// </summary>
     static bool SaveLogToFile();
+
+    static void SaveLogAtExit();
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include <chrono>
 #include <string>
 
 class Time
@@ -54,8 +55,8 @@ private:
     static double delta_time;
     static double elapsed_time;
     static double current_frame_start_time;
-    static double previous_frame_start_time;
-    static double start_time;
+    static std::chrono::steady_clock::time_point previous_frame_start;
+    static std::chrono::steady_clock::time_point start_time;
     static double target_frame_rate;
     static unsigned long long frame_count;
 };

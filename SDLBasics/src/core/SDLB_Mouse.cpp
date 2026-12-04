@@ -3,9 +3,9 @@
 #include "SDLB/SDLB_Log.h"
 #include "SDL3/SDL.h"
 
-bool Mouse::buttons[5];
-bool Mouse::buttons_down[5];
-bool Mouse::buttons_up[5];
+bool Mouse::buttons[Mouse::BUTTON_COUNT];
+bool Mouse::buttons_down[Mouse::BUTTON_COUNT];
+bool Mouse::buttons_up[Mouse::BUTTON_COUNT];
 float Mouse::x;
 float Mouse::y;
 float Mouse::delta_x;
@@ -29,7 +29,7 @@ bool Mouse::Update()
     x = current_x;
     y = current_y;
 
-    for (int i = 0; i < 5; ++i)
+    for (unsigned short i = 0; i < BUTTON_COUNT; ++i)
     {
         const bool is_pressed = (mouse_state & SDL_BUTTON_MASK(i + 1)) != 0;
         buttons_down[i] = is_pressed && !buttons[i];
@@ -41,16 +41,31 @@ bool Mouse::Update()
 
 bool Mouse::GetButton(unsigned short button)
 {
+    if (button >= BUTTON_COUNT)
+    {
+        return false;
+    }
+
     return buttons[button];
 }
 
 bool Mouse::GetButtonDown(unsigned short button)
 {
+    if (button >= BUTTON_COUNT)
+    {
+        return false;
+    }
+
     return buttons_down[button];
 }
 
 bool Mouse::GetButtonUp(unsigned short button)
 {
+    if (button >= BUTTON_COUNT)
+    {
+        return false;
+    }
+
     return buttons_up[button];
 }
 

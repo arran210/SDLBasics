@@ -9,6 +9,8 @@ public:
     Window() = default;
     Window(const std::string& title, int width, int height);
     ~Window();
+    Window(const Window&) = delete;
+    Window& operator=(const Window&) = delete;
 
     bool Update() const;
 

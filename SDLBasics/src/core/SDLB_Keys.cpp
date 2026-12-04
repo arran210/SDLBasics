@@ -3,9 +3,9 @@
 #include "SDLB/SDLB_Log.h"
 #include "SDL3/SDL.h"
 
-bool Keys::keys[SDL_SCANCODE_COUNT];
-bool Keys::keys_down[SDL_SCANCODE_COUNT];
-bool Keys::keys_up[SDL_SCANCODE_COUNT];
+bool Keys::keys[Keys::KEY_COUNT];
+bool Keys::keys_down[Keys::KEY_COUNT];
+bool Keys::keys_up[Keys::KEY_COUNT];
 
 bool Keys::Init()
 {
@@ -16,8 +16,14 @@ bool Keys::Init()
 
 bool Keys::Update()
 {
-    const bool* current_key_states = SDL_GetKeyboardState(NULL);
-    for (int i = 0; i < SDL_SCANCODE_COUNT; ++i)
+    const bool* current_key_states = SDL_GetKeyboardState(nullptr);
+    if (current_key_states == nullptr)
+    {
+        Log::LogError("Failed to get keyboard state.");
+        return false;
+    }
+
+    for (unsigned short i = 0; i < KEY_COUNT; ++i)
     {
         const bool is_pressed = current_key_states[i] != 0;
         keys_down[i] = is_pressed && !keys[i];
@@ -29,15 +35,30 @@ bool Keys::Update()
 
 bool Keys::GetKey(unsigned short key)
 {
+    if (key >= KEY_COUNT)
+    {
+        return false;
+    }
+
     return keys[key];
 }
 
 bool Keys::GetKeyDown(unsigned short key)
 {
+    if (key >= KEY_COUNT)
+    {
+        return false;
+    }
+
     return keys_down[key];
 }
 
 bool Keys::GetKeyUp(unsigned short key)
 {
+    if (key >= KEY_COUNT)
+    {
+        return false;
+    }
+
     return keys_up[key];
 }
